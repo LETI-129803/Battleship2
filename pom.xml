@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>pt.iscte-iul.istar</groupId>
@@ -10,48 +10,48 @@
 
 	<name>BattleshipGame</name>
 	<description>A Battleship Game player.</description>
-	<url>https://github.com/britoeabreu/Battleship2.git</url>
+	<url>https://github.com/LETI-129803/Battleship2</url>
 
 	<developers>
-	  <developer>
-		<id>mgoulao</id>
-		<name>Miguel Goulão</name>
-		<email>mgoul@fct.unl.pt</email>
-		<organization>FCT/UNL</organization>
-		<roles>
-		  <role>Product Owner</role>
-		</roles>
-	  </developer>
+		<developer>
+			<id>mgoulao</id>
+			<name>Miguel Goulão</name>
+			<email>mgoul@fct.unl.pt</email>
+			<organization>FCT/UNL</organization>
+			<roles>
+				<role>Product Owner</role>
+			</roles>
+		</developer>
 
-	  <developer>
-		<id>jose-vicente-reis</id>
-		<name>José Vicente Reis</name>
-		<email>Jose_Vicente_Reis@iscte-iul.pt</email>
-		<organization>Iscte-IUL</organization>
-		<roles>
-		  <role>Team Member</role>
-		</roles>
-	  </developer>
+		<developer>
+			<id>jose-vicente-reis</id>
+			<name>José Vicente Reis</name>
+			<email>Jose_Vicente_Reis@iscte-iul.pt</email>
+			<organization>Iscte-IUL</organization>
+			<roles>
+				<role>Team Member</role>
+			</roles>
+		</developer>
 
-	  <developer>
-		<id>adriano-lopes</id>
-		<name>Adriano Lopes</name>
-		<email>adriano.lopes@iscte-iul.pt</email>
-		<organization>Iscte-IUL</organization>
-		<roles>
-		  <role>Team Member</role>
-		</roles>
-	  </developer>
+		<developer>
+			<id>adriano-lopes</id>
+			<name>Adriano Lopes</name>
+			<email>adriano.lopes@iscte-iul.pt</email>
+			<organization>Iscte-IUL</organization>
+			<roles>
+				<role>Team Member</role>
+			</roles>
+		</developer>
 
-	  <developer>
-		<id>fernando-brito-abreu</id>
-		<name>Fernando Brito e Abreu</name>
-		<email>fba@iscte-iul.pt</email>
-		<organization>Iscte-IUL</organization>
-		<roles>
-		  <role>Scrum Master</role>
-		</roles>
-	  </developer>
+		<developer>
+			<id>fernando-brito-abreu</id>
+			<name>Fernando Brito e Abreu</name>
+			<email>fba@fct.unl.pt</email>
+			<organization>FCT/UNL</organization>
+			<roles>
+				<role>Scrum Master</role>
+			</roles>
+		</developer>
 	</developers>
 
 	<properties>
@@ -68,30 +68,24 @@
 		<maven.shade.version>3.5.0</maven.shade.version>
 
 		<apache.log4j.version>2.25.4</apache.log4j.version>
-
 		<jackson.version>2.18.11</jackson.version>
-
 		<allure.version>2.31.0</allure.version>
-
 		<jetbrains.annotations.version>26.1.0</jetbrains.annotations.version>
 	</properties>
 
 	<dependencies>
-		<!-- Spring Boot REST server (includes Jackson, embedded Tomcat) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 			<version>3.2.4</version>
 		</dependency>
 
-		<!-- Biblioteca para renderizacao grafica de grelhas ASCII -->
 		<dependency>
 			<groupId>de.vandermeer</groupId>
 			<artifactId>asciitable</artifactId>
 			<version>0.3.2</version>
 		</dependency>
 
-		<!-- JUnit Jupiter API -->
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter-api</artifactId>
@@ -99,7 +93,6 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- JUnit Jupiter Engine -->
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
 			<artifactId>junit-jupiter-engine</artifactId>
@@ -133,7 +126,6 @@
 			<version>${allure.version}</version>
 		</dependency>
 
-		<!-- Source: https://mvnrepository.com/artifact/org.jetbrains/annotations -->
 		<dependency>
 			<groupId>org.jetbrains</groupId>
 			<artifactId>annotations</artifactId>
@@ -175,6 +167,7 @@
 					</execution>
 				</executions>
 			</plugin>
+
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
@@ -185,6 +178,19 @@
 					</includes>
 				</configuration>
 			</plugin>
+
+			<!-- Geração da documentação JavaDoc -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.11.2</version>
+				<configuration>
+					<reportOutputDirectory>${project.basedir}/docs</reportOutputDirectory>
+					<destDir>apidocs</destDir>
+				</configuration>
+			</plugin>
+
+			<!-- Geração do site Maven -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-site-plugin</artifactId>
