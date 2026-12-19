@@ -1,4 +1,4 @@
-﻿name: Complete CI-CD Pipeline
+name: Complete CI-CD Pipeline
 
 on:
   push:
@@ -76,7 +76,7 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME || 'battleship' }}/battleship-game:latest
             ${{ secrets.DOCKERHUB_USERNAME || 'battleship' }}/battleship-game:${{ github.sha }}
 
-       - name: Generate project documentation
+      - name: Generate project documentation
         run: |
           cp docs/index.html "$RUNNER_TEMP/battleship-home.html"
           mvn -B site
