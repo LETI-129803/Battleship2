@@ -1,12 +1,495 @@
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <title>Battleship2 - Documentação</title>
-    <meta http-equiv="refresh" content="0; url=apidocs/index.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documentação do projeto Battleship 2.0">
+    <title>Battleship 2.0 - Documentação</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+            color: #263445;
+            background: #f3f6fa;
+        }
+
+        header {
+            background: #102b46;
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #d5e5f5;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        nav {
+            background: #19466b;
+            padding: 14px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 28px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            scroll-margin-top: 70px;
+        }
+
+        h2 {
+            color: #16466c;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #dce8f2;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #24577c;
+            margin: 18px 0 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin: 10px 0 15px 25px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        a {
+            color: #12659b;
+        }
+
+        .button {
+            display: inline-block;
+            background: #17669b;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 5px 5px 5px 0;
+        }
+
+        .button:hover {
+            background: #10466c;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 15px;
+        }
+
+        .feature {
+            background: #edf4fa;
+            padding: 17px;
+            border-radius: 8px;
+        }
+
+        .feature h3 {
+            margin-top: 0;
+        }
+
+        pre {
+            background: #172536;
+            color: #e8f1fa;
+            padding: 16px;
+            border-radius: 7px;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #d9e2eb;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf2f8;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        footer {
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 35px;
+        }
+
+        footer a {
+            color: #a9d8ff;
+        }
+
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                position: static;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
-<p>A abrir a documentação Javadoc...</p>
-<a href="apidocs/index.html">Abrir documentação</a>
+
+<header>
+    <h1>⚓ Battleship 2.0</h1>
+    <p>
+        A modern take on the classic naval warfare game,
+        inspired by XVII century naval battles.
+    </p>
+    <p>Java 21 | Maven | JUnit 5 | Log4j2</p>
+</header>
+
+<nav>
+    <a href="#overview">Projeto</a>
+    <a href="#features">Funcionalidades</a>
+    <a href="#technology">Tecnologias</a>
+    <a href="#installation">Instalação</a>
+    <a href="#documentation">Documentação</a>
+    <a href="#testing">Testes</a>
+    <a href="#contributing">Contribuir</a>
+</nav>
+
+<main>
+
+    <section id="overview">
+        <h2>🎯 Project Overview</h2>
+
+        <p>
+            Battleship 2.0 é uma versão moderna do clássico jogo
+            Batalha Naval. O projeto foi desenvolvido como referência
+            para aprendizagem de Programação Orientada a Objetos
+            e qualidade de software.
+        </p>
+
+        <p>
+            Os jogadores colocam estrategicamente os seus navios
+            numa grelha e tentam afundar a frota adversária.
+        </p>
+
+        <h3>Regras do jogo</h3>
+
+        <ul>
+            <li>O tabuleiro utiliza normalmente uma grelha de 10x10.</li>
+            <li>Os jogadores escolhem coordenadas para disparar.</li>
+            <li>Um disparo pode atingir um navio ou falhar na água.</li>
+            <li>O objetivo é afundar toda a frota adversária.</li>
+        </ul>
+    </section>
+
+    <section id="features">
+        <h2>✨ Key Features</h2>
+
+        <div class="features">
+            <div class="feature">
+                <h3>Grid System</h3>
+                <p>Geração flexível do tabuleiro de jogo.</p>
+                <span class="status">Concluído</span>
+            </div>
+
+            <div class="feature">
+                <h3>Ship Varieties</h3>
+                <p>Navios de diferentes tamanhos e formatos.</p>
+                <span class="status">Concluído</span>
+            </div>
+
+            <div class="feature">
+                <h3>AI Opponent</h3>
+                <p>Sistema de seleção de alvos baseado em heurísticas.</p>
+                <span class="status">Em desenvolvimento</span>
+            </div>
+
+            <div class="feature">
+                <h3>Network Play</h3>
+                <p>Possibilidade de jogo multijogador em rede.</p>
+                <span class="status">Planeado</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="technology">
+        <h2>🛠 Technical Stack</h2>
+
+        <ul>
+            <li><strong>Linguagem:</strong> Java 21</li>
+            <li><strong>Build Tool:</strong> Apache Maven</li>
+            <li><strong>Testes:</strong> JUnit 5</li>
+            <li><strong>Logging:</strong> Log4j2</li>
+            <li><strong>Formato de dados:</strong> Jackson</li>
+            <li><strong>Servidor:</strong> Spring Boot</li>
+            <li><strong>Integração contínua:</strong> GitHub Actions</li>
+        </ul>
+    </section>
+
+    <section id="installation">
+        <h2>🚀 Installation & Setup</h2>
+
+        <h3>Pré-requisitos</h3>
+
+        <ul>
+            <li>JDK 21 ou superior</li>
+            <li>Git</li>
+            <li>Apache Maven ou IntelliJ IDEA com Maven integrado</li>
+        </ul>
+
+        <h3>Clonar o repositório</h3>
+
+        <pre><code>git clone https://github.com/LETI-129803/Battleship2.git</code></pre>
+
+        <h3>Entrar na pasta do projeto</h3>
+
+        <pre><code>cd Battleship2</code></pre>
+
+        <h3>Compilar e executar testes</h3>
+
+        <pre><code>mvn clean compile
+mvn test</code></pre>
+
+        <p>
+            Também é possível executar os objetivos Maven através
+            da janela Maven do IntelliJ IDEA.
+        </p>
+    </section>
+
+    <section id="documentation">
+        <h2>📚 Documentation</h2>
+
+        <p>
+            A documentação técnica do projeto é gerada através de
+            JavaDoc e permite consultar as classes, métodos,
+            atributos e pacotes da aplicação.
+        </p>
+
+        <a class="button" href="apidocs/index.html">
+            Consultar JavaDoc
+        </a>
+
+        <p>
+            A documentação JavaDoc encontra-se na pasta
+            <code>docs/apidocs</code>.
+        </p>
+    </section>
+
+    <section id="architecture">
+        <h2>🏗 Code Architecture</h2>
+
+        <p>
+            O projeto está organizado em diferentes componentes,
+            responsáveis pela lógica do jogo e pela comunicação
+            com o servidor.
+        </p>
+
+        <h3>Design Patterns</h3>
+
+        <ul>
+            <li>
+                <strong>Strategy Pattern:</strong>
+                permite implementar diferentes estratégias de jogo.
+            </li>
+            <li>
+                <strong>Observer Pattern:</strong>
+                permite notificar componentes quando ocorre uma alteração
+                no estado do jogo.
+            </li>
+        </ul>
+    </section>
+
+    <section id="testing">
+        <h2>🧪 Testing & CI Automation</h2>
+
+        <p>
+            O projeto utiliza testes automatizados com JUnit 5
+            para verificar o funcionamento da aplicação e ajudar
+            a prevenir regressões.
+        </p>
+
+        <h3>Executar testes localmente</h3>
+
+        <pre><code>mvn test</code></pre>
+
+        <h3>GitHub Actions</h3>
+
+        <p>
+            O processo de integração contínua permite automatizar
+            a validação do código sempre que são realizadas
+            alterações no repositório.
+        </p>
+
+        <p>As etapas principais incluem:</p>
+
+        <ol>
+            <li>Obter o código do repositório.</li>
+            <li>Preparar o ambiente Java.</li>
+            <li>Compilar o projeto.</li>
+            <li>Executar os testes automatizados.</li>
+            <li>Verificar a qualidade do código.</li>
+        </ol>
+    </section>
+
+    <section id="roadmap">
+        <h2>🗺 Roadmap</h2>
+
+        <ul>
+            <li>Implementação da grelha de jogo.</li>
+            <li>Validação da colocação dos navios.</li>
+            <li>Melhorias na inteligência artificial.</li>
+            <li>Implementação de efeitos sonoros.</li>
+            <li>Implementação da mecânica Fog of War.</li>
+            <li>Integração multijogador.</li>
+        </ul>
+    </section>
+
+    <section id="contributing">
+        <h2>🤝 Contributing</h2>
+
+        <p>
+            Contribuições são bem-vindas. Para contribuir para
+            o projeto, segue estes passos:
+        </p>
+
+        <ol>
+            <li>Faz fork do repositório.</li>
+            <li>Cria uma nova branch para a tua funcionalidade.</li>
+            <li>Implementa as alterações.</li>
+            <li>Executa os testes.</li>
+            <li>Faz commit e push das alterações.</li>
+            <li>Abre um Pull Request.</li>
+        </ol>
+
+        <a class="button"
+           href="https://github.com/LETI-129803/Battleship2">
+            Repositório GitHub
+        </a>
+
+        <a class="button"
+           href="https://youtu.be/bzHZHKtsys8">
+            Vídeo do projeto
+        </a>
+    </section>
+
+    <section id="ai-strategy">
+        <h2>🤖 Estratégia de Jogo da Inteligência Artificial</h2>
+
+        <p>
+            A inteligência artificial utiliza informação sobre os
+            disparos anteriores para escolher coordenadas e tentar
+            afundar a frota adversária de forma eficiente.
+        </p>
+
+        <h3>Princípios táticos</h3>
+
+        <ul>
+            <li>Não repetir coordenadas já utilizadas.</li>
+            <li>Registar os resultados dos disparos.</li>
+            <li>Identificar possíveis posições dos navios.</li>
+            <li>Evitar zonas já identificadas como água.</li>
+            <li>Utilizar padrões de procura para encontrar navios.</li>
+        </ul>
+
+        <p>
+            A estratégia procura reduzir o número de disparos
+            necessários para encontrar e afundar todos os navios.
+        </p>
+    </section>
+
+    <section id="license">
+        <h2>📄 License</h2>
+
+        <p>
+            Este projeto é distribuído ao abrigo da licença MIT.
+            Consulta o ficheiro LICENSE no repositório para
+            conhecer os termos completos.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>Battleship 2.0</strong></p>
+    <p>Projeto académico de Engenharia de Software - ISCTE-IUL</p>
+    <p>
+        <a href="https://github.com/LETI-129803/Battleship2">
+            GitHub
+        </a>
+    </p>
+</footer>
+
 </body>
 </html>
