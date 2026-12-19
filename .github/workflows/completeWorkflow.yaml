@@ -1,4 +1,4 @@
-﻿name: Complete CI-CD Pipeline
+name: Complete CI-CD Pipeline
 
 on:
   push:
@@ -29,7 +29,8 @@ jobs:
           java-version: '21'
           cache: maven
 
-      # Pinheiro - Dependency verification
+      - name: Verify dependencies
+        run: mvn -B dependency:resolve
 
       - name: Compile project
         run: mvn -B clean compile
@@ -75,4 +76,43 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME || 'battleship' }}/battleship-game:latest
             ${{ secrets.DOCKERHUB_USERNAME || 'battleship' }}/battleship-game:${{ github.sha }}
 
-      # Pinheiro - Update GitHub Pages
+      - name: Generate project documentation
+        run: |
+          cp docs/index.html "$RUNNER_TEMP/battleship-home.html"
+          mvn -B site
+          cp "$RUNNER_TEMP/battleship-home.html" docs/index.html
+
+          rm -rf docs/apidocs
+          mvn -B javadoc:javadoc
+
+          if [ -f target/reports/apidocs/index.html ]; then
+            mkdir -p docs/apidocs
+            cp -a target/reports/apidocs/. docs/apidocs/
+          fi
+
+          test -s docs/apidocs/index.html
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy-pages:
+    if: github.event_name == 'push'
+    needs: pipeline
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
