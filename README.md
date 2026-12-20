@@ -265,6 +265,46 @@ Justificação analítica para cada uma das 3 coordenadas escolhidas.
   rajada COORD1 COORD2 COORD3
 
 } 
+
+## 🐳 Docker — Local Execution
+
+### Build the Docker image
+
+```bash
+docker build -t battleship-game:latest .
+```
+
+### Run the container
+
+```bash
+docker run -d --name battleship-game -p 8080:8080 battleship-game:latest
+```
+
+### Check the container
+
+```bash
+docker ps
+```
+
+### Test the API
+
+The REST API is available at:
+
+`http://localhost:8080`
+
+To register a player, send a POST request to `/register` with a JSON body containing `playerName` and `callbackUrl`.
+
+### Stop the container
+
+```bash
+docker stop battleship-game
+```
+
+### Remove the container
+
+```bash
+docker rm battleship-game
+```
 ---
 
 ## 📄 License
