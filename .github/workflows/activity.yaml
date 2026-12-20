@@ -24,7 +24,7 @@ jobs:
 
     steps:
       - name: Generate activity report
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
