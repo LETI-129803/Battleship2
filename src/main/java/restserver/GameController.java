@@ -35,6 +35,11 @@ public class GameController {
 	// m0 — POST /register
 	// =========================================================================
 
+	@GetMapping("/")
+	public ResponseEntity<String> status() {
+		return ResponseEntity.ok("Battleship2 API is running.");
+	}
+
 	/**
 	 * Registers a student player and starts a new game.
 	 *
