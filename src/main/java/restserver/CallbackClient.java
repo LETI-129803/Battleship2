@@ -37,6 +37,34 @@ public class CallbackClient {
 		this.mapper = new ObjectMapper();
 	}
 
+	private boolean isCallbackAllowed(String callbackUrl) {
+		return isCallbackAllowed(
+				callbackUrl,
+				"true".equalsIgnoreCase(System.getenv("BATTLESHIP_PUBLIC_MODE")),
+				System.getenv("BATTLESHIP_ALLOWED_CALLBACKS")
+		);
+	}
+
+	static boolean isCallbackAllowed(String callbackUrl, boolean publicMode, String allowed) {
+		if (!publicMode) {
+			return true;
+		}
+
+		if (allowed == null || callbackUrl == null) {
+			return false;
+		}
+
+		for (String entry : allowed.split(",")) {
+			String address = entry.trim();
+
+			if (address.startsWith("https://") && address.equals(callbackUrl)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/**
 	 * Fire AI shots at the student's callback URL and record the results in the game.
 	 *
@@ -45,6 +73,10 @@ public class CallbackClient {
 	 * @return true if the callback succeeded and results were processed; false on error
 	 */
 	public boolean sendShots(GameSession session, List<IPosition> aiShots) {
+		if (!isCallbackAllowed(session.getCallbackUrl())) {
+			System.err.println("Callback destination not allowed.");
+			return false;
+		}
 
 		// ── 1. Build m2a request body ────────────────────────────────────────
 		ShotRequest dto = new ShotRequest();
